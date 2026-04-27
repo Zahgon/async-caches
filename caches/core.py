@@ -58,14 +58,10 @@ class Cache:
         )
 
     async def connect(self) -> None:
-        assert not self.is_connected, "Already connected."
-        await self._backend.connect()
-        self.is_connected = True
+        pass
 
     async def disconnect(self) -> None:
-        assert self.is_connected, "Already disconnected."
-        await self._backend.disconnect()
-        self.is_connected = False
+        pass
 
     async def __call__(self, coroutine: Coroutine, ttl: Optional[int] = None) -> Any:
         """Cached coroutine call by itself.
@@ -101,26 +97,16 @@ class Cache:
         await self.disconnect()
 
     def make_key(self, key: str, version: Optional[Version] = None) -> str:
-        return "%s:%s:%s" % (self.key_prefix, version or self.version, key)
+        pass
 
     def make_ttl(self, ttl: Optional[int] = None) -> Optional[int]:
-        if ttl == 0:
-            raise ValueError(
-                "'ttl' can't be set to 0. "
-                "If you want cache to never expire, set it to 'None'."
-            )
-        if ttl is not None:
-            return ttl
-        if self.ttl is not None:
-            return self.ttl
-        return None
+        pass
 
     async def get(
         self, key: str, default: Any = None, *, version: Optional[Version] = None
     ) -> Any:
         """Gets key value from cache, or default if key was not found or expired."""
-        key_ = self.make_key(key, version)
-        return await self._backend.get(key_, default)
+        pass
 
     async def set(
         self,
@@ -131,9 +117,7 @@ class Cache:
         version: Optional[Version] = None,
     ) -> Any:
         """Sets value for key in cache."""
-        key_ = self.make_key(key, version)
-        ttl_ = self.make_ttl(ttl)
-        await self._backend.set(key_, value, ttl=ttl_)
+        pass
 
     async def add(
         self,
@@ -144,9 +128,7 @@ class Cache:
         version: Optional[Version] = None,
     ) -> bool:
         """Sets value for key in cache, but only if key wasn't already set."""
-        key_ = self.make_key(key, version)
-        ttl_ = self.make_ttl(ttl)
-        return await self._backend.add(key_, value, ttl=ttl_)
+        pass
 
     async def get_or_set(
         self,
@@ -158,48 +140,38 @@ class Cache:
     ) -> Any:
         """Gets key value from cache, or default if key was not found or expired.
         If key was not found in the cache, it will be set with default value."""
-        key_ = self.make_key(key, version)
-        ttl_ = self.make_ttl(ttl)
-        return await self._backend.get_or_set(key_, default, ttl=ttl_)
+        pass
 
     async def get_many(
         self, keys: Iterable[str], version: Optional[Version] = None
     ) -> Dict[str, Any]:
         """Gets values for specified keys from cache. If key didn't exist or was
         expired, its value will be None."""
-        keys_ = {key: self.make_key(key, version) for key in keys}
-        values = await self._backend.get_many(list(keys_.values()))
-        return {key: values[keys_[key]] for key in keys}
+        pass
 
     async def set_many(
         self, mapping: Mapping[str, Serializable], *, ttl: Optional[int] = None
     ):
         """Sets values for specified keys in cache."""
-        mapping_ = {self.make_key(key): mapping[key] for key in mapping}
-        ttl_ = self.make_ttl(ttl)
-        await self._backend.set_many(mapping_, ttl=ttl_)
+        pass
 
     async def delete(self, key: str, version: Optional[Version] = None):
         """Deletes specified key from cache."""
-        key_ = self.make_key(key, version)
-        await self._backend.delete(key_)
+        pass
 
     async def delete_many(self, keys: Iterable[str], version: Optional[Version] = None):
         """Deletes specified keys from cache."""
-        keys_ = [self.make_key(key, version) for key in keys]
-        await self._backend.delete_many(keys_)
+        pass
 
     async def clear(self):
         """Deletes all keys from cache."""
-        await self._backend.clear()
+        pass
 
     async def touch(
         self, key: str, ttl: Optional[int] = None, *, version: Optional[Version] = None
     ) -> bool:
         """Updates key's expiration time in cache."""
-        key_ = self.make_key(key, version)
-        ttl_ = self.make_ttl(ttl)
-        return await self._backend.touch(key_, ttl_)
+        pass
 
     async def incr(
         self,
@@ -209,8 +181,7 @@ class Cache:
         version: Optional[Version] = None,
     ) -> Union[float, int]:
         """Increases key value in cache by delta. Defaults to '1'."""
-        key_ = self.make_key(key, version)
-        return await self._backend.incr(key_, delta)
+        pass
 
     async def decr(
         self,
@@ -220,8 +191,7 @@ class Cache:
         version: Optional[Version] = None,
     ) -> Union[float, int]:
         """Decreases key value in cache by delta. Defaults to '1'."""
-        key_ = self.make_key(key, version)
-        return await self._backend.decr(key_, delta)
+        pass
 
     async def _get_key_from_coroutine(self, coroutine: Coroutine) -> str:
         """Gets key from coroutine name and its arguments.
@@ -232,15 +202,7 @@ class Cache:
         Returns:
             str: Key in string.
         """
-        frame = coroutine.cr_frame
-
-        coroutine_name = coroutine.__qualname__
-        coroutine_arguments = frame.f_locals
-
-        args = [arg for arg in coroutine_arguments.get('args', [])]
-        kwargs = coroutine_arguments.get('kwds')
-
-        return self.make_key(json.dumps([coroutine_name, args, kwargs]))
+        pass
 
 
 class CacheURL:
@@ -249,40 +211,31 @@ class CacheURL:
 
     @property
     def components(self) -> SplitResult:
-        if not hasattr(self, "_components"):
-            # pylint: disable=attribute-defined-outside-init
-            self._components = urlsplit(self._url)
-        return self._components
+        pass
 
     @property
     def backend(self) -> str:
-        return self.components.scheme
+        pass
 
     @property
     def hostname(self) -> Optional[str]:
-        return self.components.hostname
+        pass
 
     @property
     def port(self) -> Optional[int]:
-        return self.components.port
+        pass
 
     @property
     def netloc(self) -> Optional[str]:
-        return self.components.netloc or None
+        pass
 
     @property
     def database(self) -> Optional[str]:
-        path = self.components.path
-        if path.startswith("/"):
-            path = path[1:]
-        return path or None
+        pass
 
     @property
     def options(self) -> dict:
-        if not hasattr(self, "_options"):
-            # pylint: disable=attribute-defined-outside-init
-            self._options = dict(parse_qsl(self.components.query))
-        return self._options
+        pass
 
     def __str__(self) -> str:
         return self._url

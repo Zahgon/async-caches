@@ -81,7 +81,7 @@ class BaseBackend(metaclass=ABCMeta):
         Returns:
             str: Serialized value to string.
         """
-        return json.dumps(value)
+        pass
 
     @staticmethod
     def _deserialize(value: str) -> Any:
@@ -93,4 +93,4 @@ class BaseBackend(metaclass=ABCMeta):
         Returns:
             Any: Original data
         """
-        return json.loads(value)
+        pass

@@ -13,7 +13,7 @@ class DummyBackend(BaseBackend):
         pass
 
     async def get(self, key: str, default: Any) -> Any:
-        return default
+        pass
 
     async def set(
         self,
@@ -22,7 +22,7 @@ class DummyBackend(BaseBackend):
         *,
         ttl: Optional[int],  # pylint: disable=unused-argument
     ) -> Any:
-        self._serialize(value)
+        pass
 
     async def add(
         self,
@@ -31,8 +31,7 @@ class DummyBackend(BaseBackend):
         *,
         ttl: Optional[int],  # pylint: disable=unused-argument
     ) -> bool:
-        self._serialize(value)
-        return False
+        pass
 
     async def get_or_set(
         self,
@@ -41,15 +40,10 @@ class DummyBackend(BaseBackend):
         *,
         ttl: Optional[int],  # pylint: disable=unused-argument
     ) -> Any:
-        if callable(default):
-            default = default()
-        if isawaitable(default):
-            default = await default
-            self._serialize(default)
-        return default
+        pass
 
     async def get_many(self, keys: Iterable[str]) -> Dict[str, Any]:
-        return {key: None for key in keys}
+        pass
 
     async def set_many(
         self,
@@ -57,8 +51,7 @@ class DummyBackend(BaseBackend):
         *,
         ttl: Optional[int],  # pylint: disable=unused-argument
     ):
-        for value in mapping.values():
-            self._serialize(value)
+        pass
 
     async def delete(self, key: str):
         pass
@@ -70,7 +63,7 @@ class DummyBackend(BaseBackend):
         pass
 
     async def touch(self, key: str, ttl: Optional[int]) -> bool:
-        return False
+        pass
 
     async def incr(self, key: str, delta: Union[float, int]) -> Union[float, int]:
         raise ValueError(f"'{key}' is not set in the cache")
